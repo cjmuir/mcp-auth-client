@@ -1,0 +1,48 @@
+{
+  "name": "@cjmuir/mcp-auth-client",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "version": "0.1.0",
+  "description": "MCP client with automatic DaVinci and PKCE authentication — implements the 401 → RFC 9728 discovery → auth flow → retry chain",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/react/index.js",
+      "types": "./dist/react/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forgerock/davinci-client": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "jose": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.1",
+    "typescript": "^5.4.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "Apache-2.0"
+}
